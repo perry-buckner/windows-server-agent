@@ -1,0 +1,37 @@
+<!--
+  The project file. Think of it as the build recipe: what kind of program
+  this is, which .NET version it targets, and which outside libraries it uses.
+
+  Security note: exactly ONE outside library (Microsoft's own Event Log
+  package). Every dependency is code we did not write that an attacker can
+  audit, so we keep the list as short as possible and pin the version.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- A console program for now: easy to run, easy to watch, easy to stop.
+         The same core code moves into a Windows Service in a later step. -->
+    <OutputType>Exe</OutputType>
+
+    <!-- .NET 8 is a Long Term Support release. -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- Explicit "using" lines in every file, so a reader can see exactly
+         which namespaces each file depends on. Nothing hidden. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- The compiler warns us about values that might be null (empty).
+         Catching those at build time beats crashing on a server at 2 AM. -->
+    <Nullable>enable</Nullable>
+
+    <RootNamespace>PatchMonitor</RootNamespace>
+    <AssemblyName>PatchMonitor</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft's Event Log reader library. This is what lets us subscribe
+         to Event Viewer instead of polling it. -->
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
