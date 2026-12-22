@@ -1,0 +1,31 @@
+name: Build and self-test
+
+# Runs on every push and pull request. Windows runner, because the
+# Event Log code is Windows-only and should compile where it will run.
+on:
+  push:
+  pull_request:
+
+# Least privilege: this workflow only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build (warnings are failures)
+        run: dotnet build src/PatchMonitor/PatchMonitor.csproj -c Release --nologo -warnaserror
+
+      - name: Self-test
+        run: ./src/PatchMonitor/bin/Release/net8.0/PatchMonitor.exe --self-test
+
+      - name: Demo run
+        run: ./src/PatchMonitor/bin/Release/net8.0/PatchMonitor.exe --demo --output demo-data

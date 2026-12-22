@@ -1,0 +1,12 @@
+# Build output
+bin/
+obj/
+
+# Agent output data — operational data, never committed
+data/
+*.jsonl
+*.jsonl.*.old
+
+# IDE / user files
+.vs/
+*.user
